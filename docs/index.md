@@ -26,3 +26,9 @@ For experienced ML practitioners. Learn the engineering around the model through
 ## How to study
 
 Read the chapter, run the worked example, attempt the exercise, check correctness, and transfer the idea to MachineGuard. The first seven daily lessons have expanded self-study material with explicit student exercises and automatic checks. Later lessons remain compact companion material. [Validation](https://github.com/berdakh/AppliedMLEngineering/blob/main/VALIDATION.md) · [GitHub](https://github.com/berdakh/AppliedMLEngineering)
+
+## Visual learning
+
+[Industry examples and visual atlas](visuals/){: .btn .btn-primary }
+
+Every day has a companion architecture diagram, realistic hypothetical industry scenario, key equation or formal engineering rule, definitions and technical references.
