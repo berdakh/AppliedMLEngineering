@@ -20,7 +20,7 @@ The notebook is a compact executable concept lab, not a complete production impl
 
 All assertions in the worked example should pass; printed numerical values are demonstrations unless measured on a real system. Document the failure case, the engineering tradeoff, and one limitation. Never provision paid cloud resources from notebook cells.
 
-## Interview practice
+## Questions to ponder
 
 **Question:** Why does input drift matter in an ML serving system?
 
