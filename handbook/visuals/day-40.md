@@ -1,0 +1,31 @@
+# Day 40 · Model registry and lineage
+
+## Why industry uses this
+
+A maintenance model is approved for rollout, but the current production model must remain available. A registry alias changes to the new immutable version without overwriting the prior artifact.
+
+*Illustrative industry scenario; no named company or measured deployment is asserted.*
+
+## Visual mental model
+
+![Candidate v2 → Validation evidence → Production alias → Immutable v1/v2](https://raw.githubusercontent.com/berdakh/AppliedMLEngineering/main/docs/assets/diagrams/day-40.svg)
+
+Read the diagram from top to bottom. Identify which component owns state, where a failure can occur, and what evidence would show correct behavior.
+
+## Key equation or engineering invariant
+
+```text
+alias(production) → version; version → artifact_digest
+```
+
+Alias is mutable; version identity should be immutable.
+
+## Questions to ponder
+
+1. Where would this mechanism fail in the illustrated workflow?
+2. What observable test or metric would distinguish successful behavior from failure?
+3. How would the decision change under a stricter latency, cost or reliability requirement?
+
+## References and practice
+
+[Technical reference](https://mlflow.org/docs/latest/ml/model-registry/) · [Daily reading](https://github.com/berdakh/AppliedMLEngineering/blob/main/handbook/day-40.md) · [Notebook](https://github.com/berdakh/AppliedMLEngineering/blob/main/notebooks/day-40.ipynb) · [Solution](https://github.com/berdakh/AppliedMLEngineering/blob/main/solutions/day-40.ipynb)
