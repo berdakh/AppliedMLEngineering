@@ -1,37 +1,86 @@
-# Day 1: Inference contract
+# Day 1 · Inference contract
 
-**Module:** FastAPI and inference APIs · **Target:** 150 minutes · **Environment:** Colab or local Jupyter.
+**150 minutes · Colab and local project**
 
-## Reading
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-01.ipynb) · [Solved notebook](https://github.com/berdakh/AppliedMLEngineering/blob/main/solutions/day-01.ipynb)
 
-A prediction contract defines units, bounds, output semantics and model identity. Reject invalid data before invoking the estimator.
+## Why this matters
 
-In MachineGuard, this principle is applied to an industrial failure-score service. The model, feature schema, deployment configuration and observed outcomes must be independently traceable. The AI4I dataset is a synthetic industrial benchmark; the educational application is not a safety controller.
+A numerical array is not a sufficient API: clients need units, valid ranges, ordering and output semantics. A Kelvin temperature and a Celsius temperature can both be valid floats yet represent very different physical states. A boundary schema catches invalid values before the estimator can emit plausible nonsense. The six MachineGuard inputs are product type, air/process temperatures in kelvin, rotational speed in rpm, torque in Nm and tool wear in minutes. The score is not automatically calibrated. Return its model version and the threshold used.
 
-## Guided lab
+## Objectives
 
-Validate a torque input and reject negative or non-finite values.
+Explain the inference contract, execute the worked example, solve a boundary-case exercise, and transfer the behavior into the cumulative service.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-01.ipynb) · [Notebook](../notebooks/day-01.ipynb) · [Solution](../solutions/day-01.ipynb)
+## Worked example
 
-The notebook is a compact executable concept lab, not a complete production implementation. For the cumulative project, implement the corresponding change in the service or infrastructure, capture evidence, and run regression tests before committing.
+```python
+from dataclasses import dataclass
+import math
 
-## Acceptance criteria
+@dataclass(frozen=True)
+class Reading:
+    torque_nm: float
+    def __post_init__(self):
+        if not math.isfinite(self.torque_nm) or not 0 <= self.torque_nm <= 200:
+            raise ValueError('torque outside contract')
 
-All assertions in the worked example should pass; printed numerical values are demonstrations unless measured on a real system. Document the failure case, the engineering tradeoff, and one limitation. Never provision paid cloud resources from notebook cells.
+print(Reading(40))
+```
+
+## Exercise
+
+Implement a safe rotational-speed validator. Accept finite rpm strictly greater than zero and at most 10,000. Return float; reject invalid readings with ValueError.
+
+```python
+def validate_rpm(x):
+    raise NotImplementedError('implement validation')
+```
+
+### Automatic checks
+
+```python
+assert validate_rpm(1500)==1500.0
+assert validate_rpm(10000)==10000
+for x in [0,-1,10001,float('nan'),float('inf')]:
+    try: validate_rpm(x)
+    except ValueError: pass
+    else: raise AssertionError(f'accepted {x}')
+print('PASS: five invalid inputs rejected')
+```
+
+Expected: the tests print PASS after the exercise is correctly implemented. The worked demonstration uses educational fixtures, not measured industrial performance.
+
+## Detailed solution
+
+```python
+def validate_rpm(x):
+    if not math.isfinite(x) or not 0 < x <= 10000:
+        raise ValueError('rpm outside contract')
+    return float(x)
+```
+
+The solution implements the stated contract explicitly. The tests cover valid and invalid inputs; if a check fails, compare the failing input against the contract before modifying the implementation.
+
+## Local MachineGuard lab
+
+Read app/contract.py. Run python -m pytest -q from machineguard. Add a test for zero rpm; expect 422. With a trained artifact and server running, send sample.json and inspect the model_version and threshold. Compare the HTTP response with local engine inference.
+
+[Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
 ## Interview practice
 
-**Question:** Why does inference contract matter in an ML serving system?
+**Why validate units and ranges rather than relying on Python types?**
 
-**Answer:** A prediction contract defines units, bounds, output semantics and model identity. Reject invalid data before invoking the estimator.
+Types describe representation, not physical meaning. Explicit feature semantics prevent silent training-serving skew.
 
-**Follow-up:** How would you verify it? Validate a torque input and reject negative or non-finite values. Record the expected result and actual evidence.
+## Checklist
 
-## Study plan
+- [ ] Read and explain the mechanism.
+- [ ] Predict and run the worked example.
+- [ ] Implement the exercise and pass the checks.
+- [ ] Perform the local transfer task and record actual results.
 
-30 min reading; 30 min notebook; 70 min project integration; 20 min review and commit.
+Suggested timing: 30 min reading, 35 min notebook, 65 min local lab, 20 min review.
 
-## Reference
-
-[Official documentation](https://fastapi.tiangolo.com/)
+[Further reading](https://fastapi.tiangolo.com/tutorial/body/)

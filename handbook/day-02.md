@@ -1,37 +1,78 @@
-# Day 2: Batch inference
+# Day 2 · Batch inference
 
-**Module:** FastAPI and inference APIs · **Target:** 150 minutes · **Environment:** Colab or local Jupyter.
+**150 minutes · Colab and local project**
 
-## Reading
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-02.ipynb) · [Solved notebook](https://github.com/berdakh/AppliedMLEngineering/blob/main/solutions/day-02.ipynb)
 
-Batch endpoints amortize serialization overhead but require bounded batch size and stable input ordering.
+## Why this matters
 
-In MachineGuard, this principle is applied to an industrial failure-score service. The model, feature schema, deployment configuration and observed outcomes must be independently traceable. The AI4I dataset is a synthetic industrial benchmark; the educational application is not a safety controller.
+A batch can amortize fixed per-request cost. If a call costs T(n)=a+bn, throughput is n/T(n), approaching 1/b at large n. Increasing batch size also increases latency and memory. Define whether validation is atomic, preserve input order, bound the batch size and reuse the same model contract. A vectorized estimator is usually faster than a Python loop, but compare measured results.
 
-## Guided lab
+## Objectives
 
-Split a batch into bounded chunks without losing ordering.
+Explain bounded batch inference, execute the worked example, solve a boundary-case exercise, and transfer the behavior into the cumulative service.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-02.ipynb) · [Notebook](../notebooks/day-02.ipynb) · [Solution](../solutions/day-02.ipynb)
+## Worked example
 
-The notebook is a compact executable concept lab, not a complete production implementation. For the cumulative project, implement the corresponding change in the service or infrastructure, capture evidence, and run regression tests before committing.
+```python
+def total_ms(n, overhead=5, per_item=2):
+    return overhead+n*per_item
+for n in [1,4,16,64]:
+    print(n,round(1000*n/total_ms(n),1),'illustrative items/s')
+```
 
-## Acceptance criteria
+## Exercise
 
-All assertions in the worked example should pass; printed numerical values are demonstrations unless measured on a real system. Document the failure case, the engineering tradeoff, and one limitation. Never provision paid cloud resources from notebook cells.
+Implement batch_predict(values, predict, limit=128). Reject empty or oversized batches, preserve order and return the predictions.
+
+```python
+def batch_predict(values,predict,limit=128):
+    raise NotImplementedError
+```
+
+### Automatic checks
+
+```python
+assert batch_predict([40,60,20],lambda x:x/100)==[.4,.6,.2]
+for v in [[],[1]*129]:
+    try: batch_predict(v,lambda x:x)
+    except ValueError: pass
+    else: raise AssertionError('bad batch accepted')
+print('PASS')
+```
+
+Expected: the tests print PASS after the exercise is correctly implemented. The worked demonstration uses educational fixtures, not measured industrial performance.
+
+## Detailed solution
+
+```python
+def batch_predict(values,predict,limit=128):
+    if not 1 <= len(values) <= limit:
+        raise ValueError('invalid batch size')
+    return [predict(v) for v in values]
+```
+
+The solution implements the stated contract explicitly. The tests cover valid and invalid inputs; if a check fails, compare the failing input against the contract before modifying the implementation.
+
+## Local MachineGuard lab
+
+Add a /api/v2/predict/batch route using a Pydantic bounded list and existing Features and Prediction types. Reuse authentication and engine. Test ordering, equivalence, empty and oversized requests. This route is a learner extension, not yet in the core.
+
+[Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
 ## Interview practice
 
-**Question:** Why does batch inference matter in an ML serving system?
+**When is batching a bad choice?**
 
-**Answer:** Batch endpoints amortize serialization overhead but require bounded batch size and stable input ordering.
+When waiting for a batch violates latency targets or memory grows beyond capacity; throughput benefits must justify the tradeoff.
 
-**Follow-up:** How would you verify it? Split a batch into bounded chunks without losing ordering. Record the expected result and actual evidence.
+## Checklist
 
-## Study plan
+- [ ] Read and explain the mechanism.
+- [ ] Predict and run the worked example.
+- [ ] Implement the exercise and pass the checks.
+- [ ] Perform the local transfer task and record actual results.
 
-30 min reading; 30 min notebook; 70 min project integration; 20 min review and commit.
+Suggested timing: 30 min reading, 35 min notebook, 65 min local lab, 20 min review.
 
-## Reference
-
-[Official documentation](https://fastapi.tiangolo.com/)
+[Further reading](https://fastapi.tiangolo.com/tutorial/body-nested-models/)

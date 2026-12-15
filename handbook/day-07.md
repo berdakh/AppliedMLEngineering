@@ -1,37 +1,77 @@
-# Day 7: API regression and release
+# Day 7 · API regression and release
 
-**Module:** FastAPI and inference APIs · **Target:** 150 minutes · **Environment:** Colab or local Jupyter.
+**150 minutes · Colab and local project**
 
-## Reading
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-07.ipynb) · [Solved notebook](https://github.com/berdakh/AppliedMLEngineering/blob/main/solutions/day-07.ipynb)
 
-A release gate must check valid and invalid requests and output compatibility, not just HTTP 200.
+## Why this matters
 
-In MachineGuard, this principle is applied to an industrial failure-score service. The model, feature schema, deployment configuration and observed outcomes must be independently traceable. The AI4I dataset is a synthetic industrial benchmark; the educational application is not a safety controller.
+An API can return HTTP 200 while emitting an incorrect score or class. Contract tests verify required fields, types and status codes; numerical regression tests compare known predictions within justified tolerance. End-to-end tests use the actual artifact, not only a fake estimator. Freeze the OpenAPI contract and explicitly review breaking changes.
 
-## Guided lab
+## Objectives
 
-Check score and decision consistency.
+Explain release contracts and regression tests, execute the worked example, solve a boundary-case exercise, and transfer the behavior into the cumulative service.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-07.ipynb) · [Notebook](../notebooks/day-07.ipynb) · [Solution](../solutions/day-07.ipynb)
+## Worked example
 
-The notebook is a compact executable concept lab, not a complete production implementation. For the cumulative project, implement the corresponding change in the service or infrastructure, capture evidence, and run regression tests before committing.
+```python
+response={'failure_score':.7,'threshold':.5,'model_version':'fixture','failure_detected':True}
+print(response['failure_detected']==(response['failure_score']>=response['threshold']))
+```
 
-## Acceptance criteria
+## Exercise
 
-All assertions in the worked example should pass; printed numerical values are demonstrations unless measured on a real system. Document the failure case, the engineering tradeoff, and one limitation. Never provision paid cloud resources from notebook cells.
+Implement contract_ok(r): check required fields, score and threshold ranges, nonempty model version, boolean decision and threshold consistency.
+
+```python
+def contract_ok(r):
+    raise NotImplementedError
+```
+
+### Automatic checks
+
+```python
+assert contract_ok(response)
+assert not contract_ok({**response,'failure_detected':False})
+assert not contract_ok({**response,'failure_score':1.2})
+assert not contract_ok({**response,'model_version':''})
+assert not contract_ok({})
+print('PASS')
+```
+
+Expected: the tests print PASS after the exercise is correctly implemented. The worked demonstration uses educational fixtures, not measured industrial performance.
+
+## Detailed solution
+
+```python
+def contract_ok(r):
+    keys={'failure_score','threshold','model_version','failure_detected'}
+    if not keys<=r.keys(): return False
+    s,t=r['failure_score'],r['threshold']
+    return (isinstance(s,(int,float)) and isinstance(t,(int,float)) and 0<=s<=1 and 0<=t<=1 and isinstance(r['model_version'],str) and bool(r['model_version']) and isinstance(r['failure_detected'],bool) and r['failure_detected']==(s>=t))
+```
+
+The solution implements the stated contract explicitly. The tests cover valid and invalid inputs; if a check fails, compare the failing input against the contract before modifying the implementation.
+
+## Local MachineGuard lab
+
+Run python -m pytest -q; export /openapi.json from the local server; compare HTTP predictions with Engine.predict on sample.json. Record Python and package versions and actual output. Do not claim real-artifact tests passed if only the fixture tests ran.
+
+[Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
 ## Interview practice
 
-**Question:** Why does api regression and release matter in an ML serving system?
+**How do contract and regression tests differ?**
 
-**Answer:** A release gate must check valid and invalid requests and output compatibility, not just HTTP 200.
+Contract tests protect the client-visible interface; regression tests detect behavioral changes on defined reference cases.
 
-**Follow-up:** How would you verify it? Check score and decision consistency. Record the expected result and actual evidence.
+## Checklist
 
-## Study plan
+- [ ] Read and explain the mechanism.
+- [ ] Predict and run the worked example.
+- [ ] Implement the exercise and pass the checks.
+- [ ] Perform the local transfer task and record actual results.
 
-30 min reading; 30 min notebook; 70 min project integration; 20 min review and commit.
+Suggested timing: 30 min reading, 35 min notebook, 65 min local lab, 20 min review.
 
-## Reference
-
-[Official documentation](https://fastapi.tiangolo.com/)
+[Further reading](https://fastapi.tiangolo.com/tutorial/testing/)

@@ -1,37 +1,87 @@
-# Day 4: Concurrency and backpressure
+# Day 4 · Concurrency and backpressure
 
-**Module:** FastAPI and inference APIs · **Target:** 150 minutes · **Environment:** Colab or local Jupyter.
+**150 minutes · Colab and local project**
 
-## Reading
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-04.ipynb) · [Solved notebook](https://github.com/berdakh/AppliedMLEngineering/blob/main/solutions/day-04.ipynb)
 
-Bound simultaneous inference to avoid unbounded queues and memory pressure. CPU work must not block an asynchronous event loop.
+## Why this matters
 
-In MachineGuard, this principle is applied to an industrial failure-score service. The model, feature schema, deployment configuration and observed outcomes must be independently traceable. The AI4I dataset is a synthetic industrial benchmark; the educational application is not a safety controller.
+Async I/O overlaps waiting but does not create CPU capacity. A synchronous estimator inside an async route blocks the event loop unless delegated to a worker. Bound in-flight work, queue time and thread counts. Little's law L=λW applies to a stable system. Cancellation of a client request may not cancel native compute, so release permits when work finishes.
 
-## Guided lab
+## Objectives
 
-Use an async semaphore to cap concurrency.
+Explain concurrency and backpressure, execute the worked example, solve a boundary-case exercise, and transfer the behavior into the cumulative service.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/berdakh/AppliedMLEngineering/blob/main/notebooks/day-04.ipynb) · [Notebook](../notebooks/day-04.ipynb) · [Solution](../solutions/day-04.ipynb)
+## Worked example
 
-The notebook is a compact executable concept lab, not a complete production implementation. For the cumulative project, implement the corresponding change in the service or infrastructure, capture evidence, and run regression tests before committing.
+```python
+import asyncio
+async def measure(limit):
+    sem=asyncio.Semaphore(limit)
+    active=peak=0
+    async def work():
+        nonlocal active,peak
+        async with sem:
+            active+=1;peak=max(peak,active)
+            await asyncio.sleep(.01)
+            active-=1
+    await asyncio.gather(*(work() for _ in range(12)))
+    return peak
+print(await measure(3))
+```
 
-## Acceptance criteria
+## Exercise
 
-All assertions in the worked example should pass; printed numerical values are demonstrations unless measured on a real system. Document the failure case, the engineering tradeoff, and one limitation. Never provision paid cloud resources from notebook cells.
+Implement peak_concurrency(limit) by invoking measure with a positive limit and rejecting invalid limits.
+
+```python
+async def peak_concurrency(limit):
+    raise NotImplementedError
+```
+
+### Automatic checks
+
+```python
+assert await peak_concurrency(1)==1
+assert await peak_concurrency(4)==4
+try: await peak_concurrency(0)
+except ValueError: pass
+else: raise AssertionError('zero capacity accepted')
+print('PASS')
+```
+
+Expected: the tests print PASS after the exercise is correctly implemented. The worked demonstration uses educational fixtures, not measured industrial performance.
+
+## Detailed solution
+
+```python
+async def peak_concurrency(limit):
+    if limit < 1:
+        raise ValueError('invalid capacity')
+    return await measure(limit)
+```
+
+The solution implements the stated contract explicitly. The tests cover valid and invalid inputs; if a check fails, compare the failing input against the contract before modifying the implementation.
+
+## Local MachineGuard lab
+
+Measure the local service with 1, 4 and 16 simultaneous requests. Add a bounded admission mechanism and reject saturation with 503. Separate queue time from model execution. The async sleep demonstration is not a CPU benchmark.
+
+[Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
 ## Interview practice
 
-**Question:** Why does concurrency and backpressure matter in an ML serving system?
+**Why can more concurrent requests increase latency?**
 
-**Answer:** Bound simultaneous inference to avoid unbounded queues and memory pressure. CPU work must not block an asynchronous event loop.
+Near saturation, requests wait for shared CPU, memory or downstream connections. More outstanding work does not guarantee more throughput.
 
-**Follow-up:** How would you verify it? Use an async semaphore to cap concurrency. Record the expected result and actual evidence.
+## Checklist
 
-## Study plan
+- [ ] Read and explain the mechanism.
+- [ ] Predict and run the worked example.
+- [ ] Implement the exercise and pass the checks.
+- [ ] Perform the local transfer task and record actual results.
 
-30 min reading; 30 min notebook; 70 min project integration; 20 min review and commit.
+Suggested timing: 30 min reading, 35 min notebook, 65 min local lab, 20 min review.
 
-## Reference
-
-[Official documentation](https://fastapi.tiangolo.com/)
+[Further reading](https://docs.python.org/3/library/asyncio-sync.html)
