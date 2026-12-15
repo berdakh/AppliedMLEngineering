@@ -1,3 +1,14 @@
-## Verification
+# Verification status
 
-Run `python scripts/validate_course.py` after cloning. This checks the 60 notebook pairs and their reading files and Python syntax; it does not execute code. Install `jupyter nbconvert ipykernel` and execute solved notebooks with `jupyter nbconvert --to notebook --execute --output-dir /tmp/course-outputs solutions/day-01.ipynb` (repeat for all days). Colab execution, Docker integration and cloud deployment remain unverified. No AWS resources are created by the notebooks.
+The 60 reading outlines and 120 notebooks were published, and the repository tree was verified. A core MachineGuard implementation, fixture tests, Dockerfile, Compose file and eight module lab guides have now been authored. The full multi-service integrations and detailed daily textbook expansion remain incomplete.
+
+Run locally:
+
+```bash
+python scripts/validate_course.py
+python -m pip install -r machineguard/requirements-dev.txt
+(cd machineguard && python -m pytest -q)
+python scripts/execute_solutions.py
+```
+
+The GitHub Actions workflow runs these checks on push/PR. It does not deploy or use AWS. Its result must be checked before claiming execution success. Colab launch, real-data training and Docker runtime have not been verified in this session. No paid cloud resources are provisioned.

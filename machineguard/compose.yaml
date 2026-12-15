@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    image: machineguard:course
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MG_API_KEY: ${MG_API_KEY:?set MG_API_KEY}
+      MG_ARTIFACT_PATH: /artifacts/ai4i-v1
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - ./artifacts:/artifacts:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 768m
+    cpus: 1.0
