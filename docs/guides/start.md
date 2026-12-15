@@ -17,3 +17,5 @@ python -m pytest -q
 ```
 
 Follow the [project README](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) for dataset acquisition, training and serving. Exact Python patch version and library versions must match the training artifact. Docker exercises use a local terminal, not a hosted Colab runtime. AWS is optional and requires explicit cost approval.
+
+Follow the [three-hour study plan](../../study/) each day: 60 minutes reading and 120 minutes practical work. The project investigations are read-only by default.

@@ -1,6 +1,6 @@
 # Applied ML Engineering: From Research to Production
 
-**60 days · 8 modules · 150 hours target**
+**60 days · 8 modules · 180 hours**
 
 For experienced ML researchers, data scientists and AI practitioners. The cumulative project is MachineGuard, an educational industrial failure prediction service. No elementary ML review. Cloud provisioning is optional and must be explicitly authorized.
 
@@ -113,3 +113,7 @@ This initial edition includes all 60 daily reading outlines, student notebooks a
 ## Visual learning and industry scenarios
 
 [60-day visual atlas](docs/visuals/index.md) · [SVG diagrams](docs/assets/diagrams/) · [Industry companion chapters](handbook/visuals/). Each day includes a diagram, a realistic hypothetical industry scenario, a key equation or engineering invariant, definitions and a primary technical reference.
+
+## Three-hour study track
+
+[Daily study plans](handbook/study/) · [External project library](handbook/project-library.md). Each of 60 days allocates 60 minutes to technical reading and 120 minutes to hands-on work, for 180 target hours. The expanded study guides include implementation and verification tasks, not a claim that every infrastructure extension is already implemented.
