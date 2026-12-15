@@ -1,0 +1,482 @@
+[
+  {
+    "day": 1,
+    "title": "Inference contract",
+    "module": "FastAPI and inference APIs",
+    "notebook": "notebooks/day-01.ipynb",
+    "solution": "solutions/day-01.ipynb",
+    "reading": "handbook/day-01.md"
+  },
+  {
+    "day": 2,
+    "title": "Batch inference",
+    "module": "FastAPI and inference APIs",
+    "notebook": "notebooks/day-02.ipynb",
+    "solution": "solutions/day-02.ipynb",
+    "reading": "handbook/day-02.md"
+  },
+  {
+    "day": 3,
+    "title": "Configuration and structured logs",
+    "module": "FastAPI and inference APIs",
+    "notebook": "notebooks/day-03.ipynb",
+    "solution": "solutions/day-03.ipynb",
+    "reading": "handbook/day-03.md"
+  },
+  {
+    "day": 4,
+    "title": "Concurrency and backpressure",
+    "module": "FastAPI and inference APIs",
+    "notebook": "notebooks/day-04.ipynb",
+    "solution": "solutions/day-04.ipynb",
+    "reading": "handbook/day-04.md"
+  },
+  {
+    "day": 5,
+    "title": "Authentication and versioning",
+    "module": "FastAPI and inference APIs",
+    "notebook": "notebooks/day-05.ipynb",
+    "solution": "solutions/day-05.ipynb",
+    "reading": "handbook/day-05.md"
+  },
+  {
+    "day": 6,
+    "title": "Training artifacts and manifests",
+    "module": "FastAPI and inference APIs",
+    "notebook": "notebooks/day-06.ipynb",
+    "solution": "solutions/day-06.ipynb",
+    "reading": "handbook/day-06.md"
+  },
+  {
+    "day": 7,
+    "title": "API regression and release",
+    "module": "FastAPI and inference APIs",
+    "notebook": "notebooks/day-07.ipynb",
+    "solution": "solutions/day-07.ipynb",
+    "reading": "handbook/day-07.md"
+  },
+  {
+    "day": 8,
+    "title": "Containerizing inference",
+    "module": "Docker and Compose",
+    "notebook": "notebooks/day-08.ipynb",
+    "solution": "solutions/day-08.ipynb",
+    "reading": "handbook/day-08.md"
+  },
+  {
+    "day": 9,
+    "title": "Multi-stage builds",
+    "module": "Docker and Compose",
+    "notebook": "notebooks/day-09.ipynb",
+    "solution": "solutions/day-09.ipynb",
+    "reading": "handbook/day-09.md"
+  },
+  {
+    "day": 10,
+    "title": "Volumes and model persistence",
+    "module": "Docker and Compose",
+    "notebook": "notebooks/day-10.ipynb",
+    "solution": "solutions/day-10.ipynb",
+    "reading": "handbook/day-10.md"
+  },
+  {
+    "day": 11,
+    "title": "Compose and service discovery",
+    "module": "Docker and Compose",
+    "notebook": "notebooks/day-11.ipynb",
+    "solution": "solutions/day-11.ipynb",
+    "reading": "handbook/day-11.md"
+  },
+  {
+    "day": 12,
+    "title": "Reverse proxies and load balancing",
+    "module": "Docker and Compose",
+    "notebook": "notebooks/day-12.ipynb",
+    "solution": "solutions/day-12.ipynb",
+    "reading": "handbook/day-12.md"
+  },
+  {
+    "day": 13,
+    "title": "Background workers and queues",
+    "module": "Docker and Compose",
+    "notebook": "notebooks/day-13.ipynb",
+    "solution": "solutions/day-13.ipynb",
+    "reading": "handbook/day-13.md"
+  },
+  {
+    "day": 14,
+    "title": "Container integration and release",
+    "module": "Docker and Compose",
+    "notebook": "notebooks/day-14.ipynb",
+    "solution": "solutions/day-14.ipynb",
+    "reading": "handbook/day-14.md"
+  },
+  {
+    "day": 15,
+    "title": "Package boundaries",
+    "module": "Software architecture and pytest",
+    "notebook": "notebooks/day-15.ipynb",
+    "solution": "solutions/day-15.ipynb",
+    "reading": "handbook/day-15.md"
+  },
+  {
+    "day": 16,
+    "title": "Dependency injection",
+    "module": "Software architecture and pytest",
+    "notebook": "notebooks/day-16.ipynb",
+    "solution": "solutions/day-16.ipynb",
+    "reading": "handbook/day-16.md"
+  },
+  {
+    "day": 17,
+    "title": "Unit tests",
+    "module": "Software architecture and pytest",
+    "notebook": "notebooks/day-17.ipynb",
+    "solution": "solutions/day-17.ipynb",
+    "reading": "handbook/day-17.md"
+  },
+  {
+    "day": 18,
+    "title": "Fixtures and parameterization",
+    "module": "Software architecture and pytest",
+    "notebook": "notebooks/day-18.ipynb",
+    "solution": "solutions/day-18.ipynb",
+    "reading": "handbook/day-18.md"
+  },
+  {
+    "day": 19,
+    "title": "Integration and contract tests",
+    "module": "Software architecture and pytest",
+    "notebook": "notebooks/day-19.ipynb",
+    "solution": "solutions/day-19.ipynb",
+    "reading": "handbook/day-19.md"
+  },
+  {
+    "day": 20,
+    "title": "Database transactions and migrations",
+    "module": "Software architecture and pytest",
+    "notebook": "notebooks/day-20.ipynb",
+    "solution": "solutions/day-20.ipynb",
+    "reading": "handbook/day-20.md"
+  },
+  {
+    "day": 21,
+    "title": "Architecture review",
+    "module": "Software architecture and pytest",
+    "notebook": "notebooks/day-21.ipynb",
+    "solution": "solutions/day-21.ipynb",
+    "reading": "handbook/day-21.md"
+  },
+  {
+    "day": 22,
+    "title": "AWS architecture and billing",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-22.ipynb",
+    "solution": "solutions/day-22.ipynb",
+    "reading": "handbook/day-22.md"
+  },
+  {
+    "day": 23,
+    "title": "IAM least privilege",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-23.ipynb",
+    "solution": "solutions/day-23.ipynb",
+    "reading": "handbook/day-23.md"
+  },
+  {
+    "day": 24,
+    "title": "AWS CLI and identity",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-24.ipynb",
+    "solution": "solutions/day-24.ipynb",
+    "reading": "handbook/day-24.md"
+  },
+  {
+    "day": 25,
+    "title": "ECR image registry",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-25.ipynb",
+    "solution": "solutions/day-25.ipynb",
+    "reading": "handbook/day-25.md"
+  },
+  {
+    "day": 26,
+    "title": "ECS task definitions",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-26.ipynb",
+    "solution": "solutions/day-26.ipynb",
+    "reading": "handbook/day-26.md"
+  },
+  {
+    "day": 27,
+    "title": "VPC and security groups",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-27.ipynb",
+    "solution": "solutions/day-27.ipynb",
+    "reading": "handbook/day-27.md"
+  },
+  {
+    "day": 28,
+    "title": "Load balancers and ECS services",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-28.ipynb",
+    "solution": "solutions/day-28.ipynb",
+    "reading": "handbook/day-28.md"
+  },
+  {
+    "day": 29,
+    "title": "S3 artifacts and secrets",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-29.ipynb",
+    "solution": "solutions/day-29.ipynb",
+    "reading": "handbook/day-29.md"
+  },
+  {
+    "day": 30,
+    "title": "Cloud deployment rehearsal and cleanup",
+    "module": "AWS deployment and cost controls",
+    "notebook": "notebooks/day-30.ipynb",
+    "solution": "solutions/day-30.ipynb",
+    "reading": "handbook/day-30.md"
+  },
+  {
+    "day": 31,
+    "title": "CI pipeline fundamentals",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-31.ipynb",
+    "solution": "solutions/day-31.ipynb",
+    "reading": "handbook/day-31.md"
+  },
+  {
+    "day": 32,
+    "title": "Workflow triggers and permissions",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-32.ipynb",
+    "solution": "solutions/day-32.ipynb",
+    "reading": "handbook/day-32.md"
+  },
+  {
+    "day": 33,
+    "title": "Dependency caching",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-33.ipynb",
+    "solution": "solutions/day-33.ipynb",
+    "reading": "handbook/day-33.md"
+  },
+  {
+    "day": 34,
+    "title": "Test matrices and quality gates",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-34.ipynb",
+    "solution": "solutions/day-34.ipynb",
+    "reading": "handbook/day-34.md"
+  },
+  {
+    "day": 35,
+    "title": "Container build and scanning",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-35.ipynb",
+    "solution": "solutions/day-35.ipynb",
+    "reading": "handbook/day-35.md"
+  },
+  {
+    "day": 36,
+    "title": "OIDC and cloud authentication",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-36.ipynb",
+    "solution": "solutions/day-36.ipynb",
+    "reading": "handbook/day-36.md"
+  },
+  {
+    "day": 37,
+    "title": "Deployment promotion and rollback",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-37.ipynb",
+    "solution": "solutions/day-37.ipynb",
+    "reading": "handbook/day-37.md"
+  },
+  {
+    "day": 38,
+    "title": "CI/CD incident drill",
+    "module": "GitHub Actions CI/CD",
+    "notebook": "notebooks/day-38.ipynb",
+    "solution": "solutions/day-38.ipynb",
+    "reading": "handbook/day-38.md"
+  },
+  {
+    "day": 39,
+    "title": "Experiment tracking",
+    "module": "MLOps and monitoring",
+    "notebook": "notebooks/day-39.ipynb",
+    "solution": "solutions/day-39.ipynb",
+    "reading": "handbook/day-39.md"
+  },
+  {
+    "day": 40,
+    "title": "Model registry and lineage",
+    "module": "MLOps and monitoring",
+    "notebook": "notebooks/day-40.ipynb",
+    "solution": "solutions/day-40.ipynb",
+    "reading": "handbook/day-40.md"
+  },
+  {
+    "day": 41,
+    "title": "Model validation gates",
+    "module": "MLOps and monitoring",
+    "notebook": "notebooks/day-41.ipynb",
+    "solution": "solutions/day-41.ipynb",
+    "reading": "handbook/day-41.md"
+  },
+  {
+    "day": 42,
+    "title": "Service metrics and SLOs",
+    "module": "MLOps and monitoring",
+    "notebook": "notebooks/day-42.ipynb",
+    "solution": "solutions/day-42.ipynb",
+    "reading": "handbook/day-42.md"
+  },
+  {
+    "day": 43,
+    "title": "Input drift",
+    "module": "MLOps and monitoring",
+    "notebook": "notebooks/day-43.ipynb",
+    "solution": "solutions/day-43.ipynb",
+    "reading": "handbook/day-43.md"
+  },
+  {
+    "day": 44,
+    "title": "Delayed labels and degradation",
+    "module": "MLOps and monitoring",
+    "notebook": "notebooks/day-44.ipynb",
+    "solution": "solutions/day-44.ipynb",
+    "reading": "handbook/day-44.md"
+  },
+  {
+    "day": 45,
+    "title": "Retraining and rollback",
+    "module": "MLOps and monitoring",
+    "notebook": "notebooks/day-45.ipynb",
+    "solution": "solutions/day-45.ipynb",
+    "reading": "handbook/day-45.md"
+  },
+  {
+    "day": 46,
+    "title": "Database connection pooling",
+    "module": "Production scalability and security",
+    "notebook": "notebooks/day-46.ipynb",
+    "solution": "solutions/day-46.ipynb",
+    "reading": "handbook/day-46.md"
+  },
+  {
+    "day": 47,
+    "title": "Caching and stampede control",
+    "module": "Production scalability and security",
+    "notebook": "notebooks/day-47.ipynb",
+    "solution": "solutions/day-47.ipynb",
+    "reading": "handbook/day-47.md"
+  },
+  {
+    "day": 48,
+    "title": "Rate limiting and backpressure",
+    "module": "Production scalability and security",
+    "notebook": "notebooks/day-48.ipynb",
+    "solution": "solutions/day-48.ipynb",
+    "reading": "handbook/day-48.md"
+  },
+  {
+    "day": 49,
+    "title": "Idempotency and retries",
+    "module": "Production scalability and security",
+    "notebook": "notebooks/day-49.ipynb",
+    "solution": "solutions/day-49.ipynb",
+    "reading": "handbook/day-49.md"
+  },
+  {
+    "day": 50,
+    "title": "API security and threat modeling",
+    "module": "Production scalability and security",
+    "notebook": "notebooks/day-50.ipynb",
+    "solution": "solutions/day-50.ipynb",
+    "reading": "handbook/day-50.md"
+  },
+  {
+    "day": 51,
+    "title": "Container hardening and supply chain",
+    "module": "Production scalability and security",
+    "notebook": "notebooks/day-51.ipynb",
+    "solution": "solutions/day-51.ipynb",
+    "reading": "handbook/day-51.md"
+  },
+  {
+    "day": 52,
+    "title": "Reliability and incident response",
+    "module": "Production scalability and security",
+    "notebook": "notebooks/day-52.ipynb",
+    "solution": "solutions/day-52.ipynb",
+    "reading": "handbook/day-52.md"
+  },
+  {
+    "day": 53,
+    "title": "Capstone requirements and architecture",
+    "module": "Capstone",
+    "notebook": "notebooks/day-53.ipynb",
+    "solution": "solutions/day-53.ipynb",
+    "reading": "handbook/day-53.md"
+  },
+  {
+    "day": 54,
+    "title": "Real-data training and evaluation",
+    "module": "Capstone",
+    "notebook": "notebooks/day-54.ipynb",
+    "solution": "solutions/day-54.ipynb",
+    "reading": "handbook/day-54.md"
+  },
+  {
+    "day": 55,
+    "title": "End-to-end serving integration",
+    "module": "Capstone",
+    "notebook": "notebooks/day-55.ipynb",
+    "solution": "solutions/day-55.ipynb",
+    "reading": "handbook/day-55.md"
+  },
+  {
+    "day": 56,
+    "title": "Capstone testing and CI",
+    "module": "Capstone",
+    "notebook": "notebooks/day-56.ipynb",
+    "solution": "solutions/day-56.ipynb",
+    "reading": "handbook/day-56.md"
+  },
+  {
+    "day": 57,
+    "title": "Deployment and cost review",
+    "module": "Capstone",
+    "notebook": "notebooks/day-57.ipynb",
+    "solution": "solutions/day-57.ipynb",
+    "reading": "handbook/day-57.md"
+  },
+  {
+    "day": 58,
+    "title": "Monitoring and load test report",
+    "module": "Capstone",
+    "notebook": "notebooks/day-58.ipynb",
+    "solution": "solutions/day-58.ipynb",
+    "reading": "handbook/day-58.md"
+  },
+  {
+    "day": 59,
+    "title": "Portfolio documentation and demo",
+    "module": "Capstone",
+    "notebook": "notebooks/day-59.ipynb",
+    "solution": "solutions/day-59.ipynb",
+    "reading": "handbook/day-59.md"
+  },
+  {
+    "day": 60,
+    "title": "Final assessment and retrospective",
+    "module": "Capstone",
+    "notebook": "notebooks/day-60.ipynb",
+    "solution": "solutions/day-60.ipynb",
+    "reading": "handbook/day-60.md"
+  }
+]

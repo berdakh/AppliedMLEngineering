@@ -1,0 +1,6 @@
+title: Applied ML Engineering
+description: From research to production
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+search_enabled: true
