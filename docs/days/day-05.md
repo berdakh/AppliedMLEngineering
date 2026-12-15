@@ -61,7 +61,7 @@ Run the core API tests and verify missing and invalid keys return 401. Inspect t
 
 [Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
-## Interview practice
+## Questions to ponder
 
 **Why separate model and API versions?**
 

@@ -65,7 +65,7 @@ Add a /api/v2/predict/batch route using a Pydantic bounded list and existing Fea
 
 [Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
-## Interview practice
+## Questions to ponder
 
 **When is batching a bad choice?**
 

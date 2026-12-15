@@ -74,7 +74,7 @@ Measure the local service with 1, 4 and 16 simultaneous requests. Add a bounded 
 
 [Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
-## Interview practice
+## Questions to ponder
 
 **Why can more concurrent requests increase latency?**
 
