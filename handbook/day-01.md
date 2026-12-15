@@ -68,7 +68,7 @@ Read app/contract.py. Run python -m pytest -q from machineguard. Add a test for 
 
 [Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
-## Interview practice
+## Questions to ponder
 
 **Why validate units and ranges rather than relying on Python types?**
 

@@ -56,7 +56,7 @@ Inspect app/main.py lifespan. Start the service with no MG_API_KEY and confirm f
 
 [Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
-## Interview practice
+## Questions to ponder
 
 **Why fail startup on invalid settings?**
 

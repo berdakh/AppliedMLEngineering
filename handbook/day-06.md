@@ -56,7 +56,7 @@ Acquire AI4I using the project README, train into a fresh artifact directory wit
 
 [Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
-## Interview practice
+## Questions to ponder
 
 **Does a valid checksum make an unknown pickle safe?**
 

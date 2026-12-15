@@ -59,7 +59,7 @@ Run python -m pytest -q; export /openapi.json from the local server; compare HTT
 
 [Project setup](https://github.com/berdakh/AppliedMLEngineering/blob/main/machineguard/README.md) · [Module lab](https://github.com/berdakh/AppliedMLEngineering/blob/main/labs/module-01.md)
 
-## Interview practice
+## Questions to ponder
 
 **How do contract and regression tests differ?**
 
